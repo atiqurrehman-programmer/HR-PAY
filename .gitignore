@@ -1,0 +1,9 @@
+backend/.env
+backend/.env.*
+!backend/.env.example
+data/*.sqlite3
+data/*.db
+__pycache__/
+*.py[cod]
+backups/*
+.hrpay_work/*

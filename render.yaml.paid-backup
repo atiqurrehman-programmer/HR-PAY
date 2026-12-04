@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hrpay-attendance-payroll
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: hrpay-persistent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HRPAY_PREVIEW_NO_LOGIN
+        value: "1"
+      - key: HR_DATA_DIR
+        value: /var/data
+      - key: HR_TIMEZONE
+        value: Asia/Karachi
+      - key: ZAPIER_WEBHOOK_SECRET
+        generateValue: true

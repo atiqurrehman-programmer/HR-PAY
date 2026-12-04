@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hrpay-attendance-payroll
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: HRPAY_PREVIEW_NO_LOGIN
+        value: "1"
+      - key: HR_DATA_DIR
+        value: /tmp/hrpay-data
+      - key: HR_TIMEZONE
+        value: Asia/Karachi
+      - key: ZAPIER_WEBHOOK_SECRET
+        generateValue: true

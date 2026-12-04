@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRPAY — Attendance & Payroll Management</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+ <div class="brand">HR<span>PAY</span><small>MANAGEMENT SYSTEM</small></div>
+ <nav id="navigation">
+  <a class="active" href="#dashboard">▦ Dashboard</a>
+  <a href="#employees">♙ Employees</a>
+  <a href="#attendance">◷ Attendance</a>
+  <a href="#leaves">▤ Leave Management</a>
+  <a href="#payroll">＄ Payroll</a>
+  <a href="#shifts">◴ Shift Management</a>
+  <a href="#reports">▥ Reports</a>
+  <a href="#automation">⚡ Automation</a>
+  <a href="#notifications">♢ Notifications</a>
+  <a href="#settings">⚙ Settings</a>
+  <a href="#activity">☷ Activity Logs</a>
+ </nav>
+ <div class="sidefoot">HRPAY SYSTEM · V3.0</div>
+</aside>
+
+<main class="main">
+<header>
+ <div><h1 id="pageTitle">Dashboard</h1><p>Employee attendance and payroll management</p></div>
+ <div class="header-right"><span id="today"></span></div>
+</header>
+
+<section id="dashboard" class="page active">
+ <div class="stats">
+  <article><small>Total Employees</small><h2 id="totalEmployees">0</h2><span>Registered employees</span></article>
+  <article><small>Present Today</small><h2 id="presentCount">0</h2><span>Checked in</span></article>
+  <article><small>Absent Today</small><h2 id="absentCount">0</h2><span>Not present</span></article>
+  <article><small>Late Today</small><h2 id="lateCount">0</h2><span>Late arrivals</span></article>
+  <article><small>On Leave</small><h2 id="leaveCount">0</h2><span>Approved leaves</span></article>
+  <article><small>Attendance</small><h2 id="attendancePercent">0%</h2><span>Today's attendance</span></article>
+  <article><small>Monthly Payroll</small><h2 id="payrollExpense">Rs. 0</h2><span>Employee salary expense</span></article>
+  <article><small>Total Deductions</small><h2 id="deductions">Rs. 0</h2><span>Current payroll estimate</span></article>
+ </div>
+ <div class="grid two">
+  <div class="panel"><h3>Today's Attendance</h3><div id="todayOverview"></div></div>
+  <div class="panel"><h3>Quick Actions</h3><div class="quick">
+   
+   <button onclick="showSection('attendance')">Record Attendance</button>
+   <button onclick="showSection('leaves')">Manage Leaves</button>
+   <button onclick="showSection('payroll')">Calculate Payroll</button>
+   <button onclick="showSection('reports')">View Reports</button>
+  </div></div>
+ </div>
+</section>
+
+<section id="employees" class="page">
+ <div class="panel">
+  <div class="section"><div><h2>Employee Management</h2><p>Employee profiles and employment information</p></div><button type="button" onclick="openEmployee()">+ Add Employee</button></div>
+  <input id="employeeSearch" placeholder="Search employee by name, ID or department..." oninput="renderEmployees()">
+  <div id="employeeForm" class="form hidden">
+   <h3 id="employeeFormTitle">Edit Employee</h3>
+   <input type="hidden" id="eId">
+   <div class="formgrid">
+    <label>Full Name<input id="eName" required></label>
+    <label>Phone<input id="ePhone"></label>
+    <label>Email<input id="eEmail" type="email"></label>
+    <label>CNIC<input id="eCnic"></label>
+    <label>Department<input id="eDepartment"></label>
+    <label>Designation<input id="eDesignation"></label>
+    <label>Joining Date<input id="eJoining" type="date"></label>
+    <label>Monthly Salary (Rs.)<input id="eSalary" type="number" min="0"></label>
+    <label>Employment Status<select id="eStatus"><option>Active</option><option>Inactive</option><option>Resigned</option></select></label>
+    <label>Shift<select id="eShift"></select></label>
+    <label>Annual Leave Balance<input id="eLeaveBalance" type="number" min="0" value="14"></label>
+   </div>
+   <button onclick="saveEmployee()">Save Employee</button><button class="secondary" onclick="closeEmployee()">Cancel</button>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>ID</th><th>Employee</th><th>Department</th><th>Designation</th><th>Salary</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employeeTable"></tbody></table></div>
+ </div>
+</section>
+
+<section id="attendance" class="page">
+ <div class="panel">
+  <div class="section"><div><h2>Attendance Management</h2><p>Check-in, check-out and working hours</p></div><button onclick="showAttendanceForm()">+ Manual Attendance</button></div>
+  <div class="formgrid">
+   <label>Employee<select id="aEmployee"></select></label>
+   <label>Date<input id="aDate" type="date"></label>
+   <label>Check-in<input id="aIn" type="time"></label>
+   <label>Check-out<input id="aOut" type="time"></label>
+  </div>
+  <div class="quick"><button onclick="checkIn()">Check In</button><button onclick="checkOut()">Check Out</button><button onclick="saveManualAttendance()">Save Manual Record</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+ </div>
+</section>
+
+<section id="leaves" class="page">
+ <div class="panel">
+  <div class="section"><div><h2>Leave Management</h2><p>Apply, approve and manage employee leaves</p></div><button onclick="toggle('leaveForm')">+ Apply Leave</button></div>
+  <div id="leaveForm" class="form hidden">
+   <div class="formgrid">
+    <label>Employee<select id="lEmployee"></select></label>
+    <label>Leave Type<select id="lType"><option>Annual</option><option>Sick</option><option>Casual</option><option>Unpaid</option></select></label>
+    <label>Start Date<input id="lStart" type="date"></label>
+    <label>End Date<input id="lEnd" type="date"></label>
+    <label>Reason<input id="lReason"></label>
+   </div><button onclick="applyLeave()">Submit Application</button>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody id="leaveTable"></tbody></table></div>
+ </div>
+</section>
+
+<section id="payroll" class="page">
+ <div class="payroll-heading">
+  <div><span class="eyebrow">PAYROLL WORKSPACE</span><h2>Payroll & Compensation</h2><p>Review monthly earnings, deductions and employee take-home pay.</p></div>
+  <div class="payroll-toolbar"><label>Payroll Month<input type="month" id="payMonth" onchange="calculatePayroll()"></label><button onclick="calculatePayroll()">↻ Recalculate Payroll</button><button class="secondary" onclick="window.print()">Print Summary</button></div>
+ </div>
+ <div class="payroll-kpis">
+  <article><span>Gross Payroll</span><strong id="payGross">Rs. 0</strong><small>Basic pay + earnings</small></article>
+  <article><span>Total Deductions</span><strong id="payDeductions">Rs. 0</strong><small>Absence, advances, tax & other</small></article>
+  <article><span>Net Payable</span><strong id="payNet">Rs. 0</strong><small>Estimated employee payout</small></article>
+  <article><span>Employees</span><strong id="payEmployees">0</strong><small>Active payroll records</small></article>
+ </div>
+ <div class="panel payroll-table-panel">
+  <div class="section"><div><h3>Employee Payroll Register</h3><p>Monthly salary breakdown for active employees</p></div><span class="payroll-period" id="payrollPeriod">Current period</span></div>
+  <div class="tablewrap"><table class="payroll-table"><thead><tr><th>Employee</th><th>Basic Salary</th><th>Absence</th><th>Late</th><th>Overtime</th><th>Bonus</th><th>Advance</th><th>Total Deduction</th><th>Net Pay</th><th>Payslip</th></tr></thead><tbody id="payrollTable"></tbody></table></div>
+  <div id="payrollTotals" class="payroll-totalbar"></div>
+ </div>
+ <div class="panel payroll-adjust-panel"><div class="section"><div><h3>Payroll Adjustments</h3><p>Add bonuses, overtime, advances, tax and other deductions.</p></div><span class="adjustment-tag">MONTHLY ADJUSTMENTS</span></div><div class="formgrid">
+  <label>Employee<select id="pEmployee"></select></label>
+  <label>Month<input type="month" id="pMonth"></label>
+  <label>Bonus (Rs.)<input id="pBonus" type="number" value="0"></label>
+  <label>Overtime Hours<input id="pOvertime" type="number" value="0"></label>
+  <label>Overtime Rate / Hour<input id="pRate" type="number" value="200"></label>
+  <label>Advance (Rs.)<input id="pAdvance" type="number" value="0"></label>
+  <label>Other Deduction (Rs.)<input id="pOther" type="number" value="0"></label>
+  <label>Tax (Rs.)<input id="pTax" type="number" value="0"></label>
+ </div><button onclick="saveAdjustment()">Save Adjustment</button></div>
+</section>
+
+<section id="shifts" class="page">
+ <div class="panel">
+  <div class="section"><div><h2>Shift Management</h2><p>Configure working schedules</p></div><button onclick="addShift()">+ Add Shift</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Shift</th><th>Start</th><th>End</th><th>Grace Period</th><th>Actions</th></tr></thead><tbody id="shiftTable"></tbody></table></div>
+  <h3>Working Days</h3><p class="note">Choose the days employees are expected to work.</p>
+  <div id="workingDays" class="quick"></div><button onclick="saveWorkingDays()">Save Working Days</button>
+ </div>
+</section>
+
+<section id="reports" class="page">
+ <div class="panel">
+  <h2>Reports & Analytics</h2>
+  <div class="formgrid">
+   <label>Start Date<input type="date" id="rStart"></label>
+   <label>End Date<input type="date" id="rEnd"></label>
+   <label>Employee<select id="rEmployee"></select></label>
+  </div>
+  <div class="quick"><button onclick="generateReport()">Generate Report</button><button onclick="exportReport()">Export CSV</button><button onclick="window.print()">Print Report</button></div>
+  <div id="reportOutput" class="tablewrap"></div>
+ </div>
+</section>
+
+<section id="automation" class="page">
+ <div class="panel">
+  <h2>Automation Configuration</h2>
+  <p class="note">Connect accounts and configure these workflows in Zapier. These are setup records, not live connections.</p>
+  <div class="automation-grid">
+   <div><b>Google Forms</b><span>Employee check-in form</span><button onclick="automationInfo('Google Forms')">Configure</button></div>
+   <div><b>Google Sheets</b><span>Cloud attendance database</span><button onclick="automationInfo('Google Sheets')">Configure</button></div>
+   <div><b>Zap 1: Check-in</b><span>Form trigger and employee validation</span></div>
+   <div><b>Zap 2: Classification</b><span>Formatter, Filter and 4 Paths</span></div>
+   <div><b>Zap 3: Duplicate Control</b><span>Find or update existing record</span></div>
+   <div><b>Zap 4: Absence Detection</b><span>Delay and daily absence processing</span></div>
+   <div><b>Zap 5: Payroll</b><span>Monthly payroll processing</span></div>
+  </div>
+  <h3>Integration status</h3><div id="integrationStatus"></div>
+ </div>
+</section>
+
+<section id="notifications" class="page">
+ <div class="panel">
+  <div class="section"><div><h2>Notifications</h2><p>Employee-specific announcements and workflow updates</p></div><button class="secondary" onclick="clearNotifications()">Mark All Read</button></div>
+  <div id="notificationCompose" class="form hidden">
+   <h3>Send Notification</h3>
+   <div class="formgrid"><label>Recipient<select id="notificationEmployee"><option value="ALL">All Active Employees</option></select></label><label>Message<textarea id="notificationMessage" rows="3" maxlength="500" placeholder="Write an HR announcement..."></textarea></label></div>
+   <button onclick="HRPAYSendNotification()">Send Notification</button>
+  </div>
+  <div id="notificationList"></div>
+ </div>
+</section>
+
+
+
+<section id="settings" class="page">
+ <div class="panel"><h2>Company Settings</h2><div class="formgrid">
+  <label>Company Name<input id="companyName"></label>
+  <label>Currency<select id="currency"><option>PKR</option><option>USD</option></select></label>
+  <label>Monthly Working Days<input id="workingDaysCount" type="number" value="26"></label>
+  <label>Default Monthly Salary<input id="defaultSalary" type="number" value="40000"></label>
+  <label>Late Threshold<input id="lateThreshold" type="time" value="09:16"></label>
+  <label>Very Late Threshold<input id="veryLateThreshold" type="time" value="09:31"></label>
+  <label>Critical Late Threshold<input id="criticalThreshold" type="time" value="10:01"></label>
+  <label>Grace Period (minutes)<input id="graceMinutes" type="number" value="15"></label>
+ </div><button onclick="saveSettings()">Save Settings</button></div>
+ <div class="panel"><h3>Data Backup & Restore</h3><div class="quick"><button onclick="backupData()">Download Backup</button><label class="filebutton">Restore Backup<input type="file" accept=".json" onchange="restoreData(event)"></label></div></div>
+</section>
+
+<section id="activity" class="page">
+ <div class="panel"><div class="section"><div><h2>Activity Logs</h2><p>Server-side security and workflow audit trail</p></div><button class="secondary" onclick="HRPAYRefreshAuditLogs()">Refresh Logs</button></div><div id="activityList"></div></div>
+</section>
+</main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/hrpay-enhancements.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+HRPAY FINAL BUILD STATUS — 2026-12-04
+
+This package includes the professional payroll UI, Add Employee workflow, Google Forms/Sheets/Zapier setup guide, and a verified SQLite backup/restore utility.
+
+BACKUP UTILITY
+- Added scripts/backup_hrpay.py.
+- Creates consistent SQLite backups using SQLite's online backup API.
+- Verifies database integrity and required HRPAY tables.
+- Retains the newest backups according to --keep.
+- Restore validates the source, creates a pre-restore safety backup, restores through a temporary file, and verifies the result.
+
+VALIDATION ON THIS PACKAGE
+- pytest: 11 passed.
+- Python compile checks: backend/server.py and scripts/backup_hrpay.py passed.
+- JavaScript syntax checks: assets/js/app.js and assets/js/hrpay-enhancements.js passed.
+
+DEPLOYMENT NOTES
+- This archive has not been pushed to GitHub or deployed to Render by the assistant.
+- Google Forms, Google Sheets and Zapier are documented but require the owner's account authorization and configuration.
+- The no-login preview is not suitable for real employee/payroll data on a public URL. Restore authentication before using sensitive production records.

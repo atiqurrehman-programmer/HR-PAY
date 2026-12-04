@@ -1,0 +1,27 @@
+HRPAY FINAL SOURCE REVIEW — 2026-12-04
+
+Scope: GitHub source archive cleanup for temporary no-login preview.
+
+CHANGES APPLIED
+- Removed login gate and login form markup completely from index.html.
+- Removed login form handlers and obsolete logout/password/account-creation UI functions from frontend JavaScript.
+- Removed Users & Security navigation and account-management screen for this preview.
+- Kept backend authentication implementation intact so login can be restored later.
+- Kept HRPAY_PREVIEW_NO_LOGIN=1 in render.yaml for preview API access.
+- Kept employee creation blocked; existing employee Edit action remains.
+- Updated README to document preview behavior and public no-login security risk.
+- Added UI regression tests for no-login and no-account-creation requirements.
+
+VALIDATION
+- Python syntax: PASS (backend/server.py).
+- JavaScript syntax: PASS (assets/js/app.js, assets/js/hrpay-enhancements.js).
+- Automated tests: 9 passed.
+- Login gate markup in index.html: absent.
+- Users & Security UI: absent.
+- Create Employee account frontend function: absent.
+- Existing employee Edit action: retained.
+
+IMPORTANT
+This is a public no-login preview configuration. Anyone with the deployed URL may be able to access or modify employee and payroll data. Do not use real sensitive employee/payroll data until authentication is restored.
+
+GitHub push and Render deployment are not performed by this archive build.

@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#081426;--side:#0b1b31;--panel:#10243d;--panel2:#142c49;--blue:#2584ff;--gold:#ffd166;--text:#edf4ff;--muted:#91a6c1;--border:#263d59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;display:flex;min-height:100vh}
+.sidebar{width:245px;position:fixed;inset:0 auto 0 0;background:var(--side);padding:25px 17px;border-right:1px solid var(--border);overflow-y:auto}
+.brand{font-size:25px;font-weight:800;margin-bottom:5px}.brand span{color:var(--gold)}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:7px}
+nav{display:grid;gap:5px;margin-top:32px}nav a{padding:12px;color:var(--muted);font-size:12px;text-decoration:none;border-radius:8px}nav a:hover,nav a.active{background:#173b65;color:white}
+.sidefoot{position:fixed;bottom:17px;font-size:9px;color:var(--muted)}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 32px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}header h1{font-size:26px;margin:0 0 7px}header p,.section p{font-size:11px;color:var(--muted);margin:0}.header-right{display:flex;align-items:center;gap:15px;font-size:11px;color:var(--gold)}
+button,.filebutton{background:var(--blue);border:0;border-radius:7px;color:white;padding:10px 13px;font-weight:600;font-size:11px;cursor:pointer;display:inline-block}
+button:hover,.filebutton:hover{filter:brightness(1.13)}button.secondary{background:#40536c}button.danger{background:#a93646}
+.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+.stats article,.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.stats article{padding:17px}.stats small{color:var(--muted);font-size:10px}.stats h2{font-size:25px;margin:12px 0 6px}.stats span{color:var(--muted);font-size:9px}
+.panel{padding:21px;margin-bottom:19px}.panel h2{font-size:17px}.panel h3{font-size:14px}.section{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section h2{margin:0 0 5px}
+.grid{display:grid;gap:15px}.two{grid-template-columns:1fr 1fr}
+.quick{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+input,select{background:#091a2e;color:white;border:1px solid var(--border);border-radius:7px;padding:11px;width:100%;font:inherit;font-size:11px;min-width:0}
+input:focus,select:focus{outline:1px solid var(--blue)}
+.form{background:#0b1b31;padding:17px;border:1px solid var(--border);border-radius:10px;margin:17px 0}.hidden{display:none!important}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:15px 0}
+.formgrid label{font-size:10px;color:var(--muted);display:grid;gap:7px}
+.tablewrap{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:750px}
+th{text-align:left;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.5px;padding:12px;border-bottom:1px solid var(--border)}
+td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:10px}
+td button{padding:7px 9px;margin:2px;font-size:9px}
+.badge{padding:5px 8px;border-radius:20px;font-size:9px;background:#173e37;color:#71e2b3;display:inline-block}
+.badge.late{background:#4c351b;color:#ffd17b}.badge.absent,.badge.rejected{background:#4a2029;color:#ff9eaa}.badge.pending{background:#453b1d;color:#ffda80}
+.employee-actions{white-space:nowrap}.note{font-size:10px;line-height:1.7;color:var(--muted)}
+.automation-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.automation-grid div{padding:15px;background:var(--panel2);border:1px solid var(--border);border-radius:9px}
+.automation-grid b,.automation-grid span{display:block;margin-bottom:8px}.automation-grid b{font-size:12px}.automation-grid span{font-size:10px;color:var(--muted)}
+.filebutton input{display:none}
+@media(max-width:950px){.sidebar{width:195px}.main{margin-left:195px;width:calc(100% - 195px);padding:22px 17px}.stats{grid-template-columns:repeat(2,1fr)}.automation-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){body{display:block}.sidebar{position:relative;width:100%;padding:15px;height:auto}.brand{font-size:21px}nav{display:flex;overflow-x:auto;margin-top:15px}nav a{white-space:nowrap;padding:10px}.sidefoot{display:none}.main{margin:0;width:100%;padding:17px 12px}header{align-items:flex-start;gap:8px}header h1{font-size:20px}.header-right{display:grid;justify-items:end}.formgrid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.automation-grid{grid-template-columns:1fr}.panel{padding:14px}}
+@media print{.sidebar,button,.quick,.header-right{display:none!important}.main{margin:0;width:100%;padding:0}.page{display:none!important}.page.active{display:block!important}body{background:white;color:black}.panel,.stats article{background:white;color:black;border:1px solid #ddd}}
+
+/* HRPAY Professional UI Layer */
+:root{
+ --bg:#07111f;--side:#0a1728;--panel:#101f33;--panel2:#162a43;
+ --blue:#3478f6;--gold:#e8bd65;--text:#f2f6fc;--muted:#9aabc0;
+ --border:#263951;--success:#31c48d;--danger:#ef6475;
+}
+body{background:radial-gradient(ellipse at 85% 0%,#142b49 0%,#07111f 48%);line-height:1.5}
+.sidebar{background:rgba(8,21,38,.97);backdrop-filter:blur(14px);border-right:1px solid #263951}
+.brand{letter-spacing:.4px}.brand span{color:var(--gold)}
+nav a{font-size:12px;padding:12px 14px;border:1px solid transparent;transition:.2s}
+nav a:hover,nav a.active{background:linear-gradient(100deg,#1a3c68,#142d4c);border-color:#315780;box-shadow:inset 3px 0 var(--blue)}
+.main{max-width:1800px}
+header{padding-bottom:18px;border-bottom:1px solid var(--border)}
+header h1{font-size:28px;letter-spacing:-.8px}
+.stats{gap:16px}
+.stats article,.panel{background:linear-gradient(145deg,rgba(18,38,62,.98),rgba(13,29,48,.98));border:1px solid #2a405b;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.stats article{position:relative;overflow:hidden;min-height:125px;transition:transform .2s,border-color .2s}
+.stats article:hover{transform:translateY(-3px);border-color:#4776a8}
+.stats article:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-30px;top:-30px;background:rgba(52,120,246,.09)}
+.stats h2{font-size:29px;letter-spacing:-1px}
+.panel{border-radius:15px;padding:24px}
+.panel h2,.panel h3{letter-spacing:-.3px}
+button,.filebutton{border-radius:8px;padding:11px 16px;font-size:11px;letter-spacing:.1px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:.18s}
+button:hover,.filebutton:hover{transform:translateY(-1px);filter:brightness(1.12)}
+button.secondary{background:#334963}button.danger{background:#a83e50}
+input,select{background:#09182a;border:1px solid #314761;border-radius:8px;padding:12px}
+input:focus,select:focus{outline:0;border-color:#4c91ff;box-shadow:0 0 0 3px rgba(52,120,246,.14)}
+.form{background:#0a192b;border:1px solid #304761;border-radius:12px;padding:22px}
+table{border-collapse:separate;border-spacing:0}
+thead th{background:#142941;position:sticky;top:0}
+th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+td{border-bottom:1px solid #263b54}
+tbody tr:hover{background:rgba(57,105,158,.09)}
+.badge{font-weight:700;letter-spacing:.15px}
+.automation-grid div{background:linear-gradient(145deg,#172e49,#10243b);border:1px solid #2c4765;transition:.2s}
+.automation-grid div:hover{border-color:#4a7fb7;transform:translateY(-2px)}
+.note{line-height:1.8}
+@media(max-width:620px){
+ .sidebar{background:#09182a;border-bottom:1px solid var(--border)}
+ nav a{border:1px solid #263b54}
+ header h1{font-size:22px}
+ .stats article{min-height:110px}
+ .panel{padding:16px}
+}
+
+/* Secure authentication gate */
+.auth-gate{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:rgba(3,10,19,.97);backdrop-filter:blur(18px)}
+.auth-card{width:min(100%,430px);padding:30px;border:1px solid #34516f;border-radius:18px;background:linear-gradient(145deg,#142b46,#0b1a2d);box-shadow:0 28px 90px rgba(0,0,0,.5)}
+.auth-brand{font-size:28px;font-weight:800;letter-spacing:.5px}.auth-brand span{color:var(--gold)}
+.auth-card h1{font-size:23px;margin:22px 0 6px}.auth-card>p,.auth-card small,.bootstrap-details p{color:var(--muted);font-size:11px;line-height:1.7}
+.auth-card label{display:grid;gap:7px;margin:16px 0;color:var(--muted);font-size:11px}
+.auth-card button{width:100%;margin-top:14px;padding:13px}.bootstrap-details{margin-top:18px;padding:12px;border:1px solid var(--border);border-radius:9px}.bootstrap-details summary{cursor:pointer;color:#d9e7fa;font-size:11px;font-weight:700}.auth-message{margin-top:16px;padding:10px;border-radius:8px;background:#0a192b;color:#a9bdd5;font-size:11px;line-height:1.6}.auth-message.error{color:#ffb2bd;border:1px solid #85404c}.auth-message.success{color:#8ce2bb;border:1px solid #28664f}
+
+.notification-item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--border)}.notification-item b,.notification-item small{display:block}.notification-item b{font-size:12px}.notification-item small{margin-top:5px;color:var(--muted);font-size:10px}#activityList p{padding:12px;border-bottom:1px solid var(--border);font-size:11px}#activityList small{display:block;margin-top:5px;color:var(--muted)}textarea{width:100%;min-height:76px;resize:vertical;background:#09182a;color:white;border:1px solid #314761;border-radius:8px;padding:12px;font:inherit;font-size:11px}
+
+/* Executive payroll workspace */
+.payroll-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin:4px 0 20px;padding:22px 24px;border:1px solid #2a4563;border-radius:16px;background:linear-gradient(115deg,rgba(24,54,88,.96),rgba(13,30,50,.98));box-shadow:0 14px 35px rgba(0,0,0,.16)}
+.payroll-heading h2{font-size:24px;letter-spacing:-.7px;margin:5px 0}.payroll-heading p{font-size:11px;color:var(--muted);margin:0}.eyebrow{font-size:9px;letter-spacing:1.8px;color:var(--gold);font-weight:800}
+.payroll-toolbar{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap}.payroll-toolbar label{display:grid;gap:6px;font-size:10px;color:var(--muted);min-width:145px}.payroll-toolbar button{white-space:nowrap}
+.payroll-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.payroll-kpis article{padding:17px 18px;border:1px solid #2a405b;border-radius:13px;background:linear-gradient(145deg,#142b45,#0d1d30);box-shadow:0 10px 25px rgba(0,0,0,.12)}.payroll-kpis article span,.payroll-kpis article small{display:block;color:var(--muted);font-size:10px}.payroll-kpis article strong{display:block;font-size:21px;letter-spacing:-.5px;margin:9px 0 5px;color:#f3f7fd}.payroll-kpis article:nth-child(3) strong{color:#75dfb4}.payroll-table-panel{padding:21px}.payroll-period,.adjustment-tag{padding:7px 10px;border-radius:20px;background:#1a3654;border:1px solid #345675;color:#bcd8f6;font-size:9px;font-weight:700;white-space:nowrap}.payroll-table{min-width:980px}.payroll-table th{font-size:9px;letter-spacing:.55px}.payroll-table td{font-size:10px;white-space:nowrap}.payroll-table td:first-child strong,.payroll-employee-id{display:block}.payroll-employee-id{font-size:9px;color:var(--muted);margin-top:3px}.deduction-cell{color:#ffb0b8}.netpay-cell{font-weight:800;color:#7ce0b8}.slip-button{background:#1d4773;padding:7px 10px}.payroll-totalbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px;padding:13px 15px;border-radius:9px;background:#0a192b;border:1px solid #263e59;color:var(--muted);font-size:10px}.payroll-totalbar b{color:#edf4ff;margin-left:4px}.empty-payroll{text-align:center;padding:25px;color:var(--muted)}.payroll-adjust-panel .formgrid{margin-top:20px}
+@media(max-width:1000px){.payroll-heading{align-items:flex-start;flex-direction:column}.payroll-toolbar{width:100%}.payroll-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.payroll-heading{padding:17px}.payroll-heading h2{font-size:20px}.payroll-toolbar{display:grid;grid-template-columns:1fr 1fr}.payroll-toolbar label{grid-column:1/-1}.payroll-toolbar button{padding:10px 8px;font-size:9px}.payroll-kpis{gap:8px}.payroll-kpis article{padding:13px}.payroll-kpis article strong{font-size:17px}.payroll-totalbar{display:grid;grid-template-columns:1fr 1fr}.payroll-period{display:none}}
+@media print{.payroll-heading,.payroll-kpis,.payroll-table-panel,.payroll-adjust-panel{break-inside:avoid}.payroll-toolbar{display:none!important}}

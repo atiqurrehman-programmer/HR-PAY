@@ -1,0 +1,13 @@
+[
+  "tests/test_backend_api.py::HRPAYBackendWorkflowTests::test_invalid_snapshot_is_rejected_without_partial_database_commit",
+  "tests/test_backend_api.py::HRPAYBackendWorkflowTests::test_same_origin_frontend_static_delivery_and_path_guard",
+  "tests/test_backend_api.py::HRPAYBackendWorkflowTests::test_secure_employee_and_hr_workflows",
+  "tests/test_backup_utility.py::BackupUtilityTests::test_backup_and_verified_restore_with_safety_copy",
+  "tests/test_backup_utility.py::BackupUtilityTests::test_rejects_non_hrpay_database",
+  "tests/test_payroll_calculation.py::PayrollCalculationTests::test_absence_late_paid_leave_and_adjustments_are_calculated_per_employee",
+  "tests/test_payroll_calculation.py::PayrollCalculationTests::test_unpaid_leave_counts_as_absence_and_joining_date_limits_schedule",
+  "tests/test_preview_ui.py::PreviewUINoLoginTests::test_add_employee_button_and_create_flow_are_enabled",
+  "tests/test_preview_ui.py::PreviewUINoLoginTests::test_login_and_user_management_ui_are_removed",
+  "tests/test_preview_ui.py::PreviewUINoLoginTests::test_no_login_controls_remain",
+  "tests/test_preview_ui.py::PreviewUINoLoginTests::test_professional_payroll_workspace_has_matching_register_columns"
+]

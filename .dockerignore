@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+backend/.env
+backend/__pycache__
+**/__pycache__
+*.pyc
+data
+backups
+.hrpay_work
+.venv
+venv
+node_modules
+tests
+upgrade*.py
+test_backend.py
